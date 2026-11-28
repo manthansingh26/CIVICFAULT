@@ -14,7 +14,8 @@
 
 ## Remaining / environment-dependent
 
-- [ ] Public GitHub visibility needs the user's approval. Initial repository/source preparation may be completed privately.
+- [x] Create the private GitHub repository and push the clean verified source snapshot.
+- [ ] Public GitHub visibility needs the user's explicit approval.
 - [ ] Gemini live-call verification needs an authorized API key; never put the key in browser code or commit it.
 - [ ] A named hosting target and permission to deploy are needed for a public deployment.
 - [ ] The official BUILD 2036 slide template was not present; editable slide content and SVG diagrams are included.

@@ -2,7 +2,7 @@
 
 **Challenge:** Digital Infrastructure  
 **Project:** CIVICFAULT · Service resilience lab  
-**GitHub:** Private source repository creation in progress; public visibility remains unapproved.  
+**GitHub:** [Private repository](https://github.com/manthansingh26/CIVICFAULT); public visibility remains unapproved.  
 **Deployment:** None. The application is a local prototype; no public URL is claimed.
 
 ## Prototype brief
@@ -48,7 +48,7 @@ Regenerate with `npm run benchmark`. The benchmark enumerates all 32 profiles an
 - Gemini live calls depend on a configured key, quota and model availability; no live request is claimed unless the tool timeline records it.
 - The visual editor is a local prototype; it has no collaborative editing, persistent database, authentication, PDF extraction, or production hosting adapter.
 - No official BUILD 2036 slide template or final presentation deck was found in this workspace during this implementation pass. Editable slide content and diagrams are provided under `submission/` and `submission-assets/`.
-- Public GitHub visibility and public deployment require the final audience/hosting decision. The source repository is prepared in a clean writable copy because the workspace `.git` directory is empty and read-only.
+- Public GitHub visibility and public deployment require the final audience/hosting decision. The private repository is pushed from a clean writable source copy because the workspace `.git` directory is empty and read-only.
 
 ## Checklist
 
@@ -59,7 +59,7 @@ Regenerate with `npm run benchmark`. The benchmark enumerates all 32 profiles an
 - [x] Re-verify the 448px browser layout, landing page, heatmap selection, and full guided walkthrough.
 - [ ] Capture durable screenshots for the remaining desktop/tablet viewports; the browser screenshot API returned previews but did not provide a local export, and an evidence download wait stalled during QA.
 - [ ] Configure and live-verify Gemini tool calls with an authorised key.
-- [ ] Create a private clean Git repository and push the reviewed initial source; then add its URL.
+- [x] Create a private clean Git repository and push the reviewed source; public visibility remains unapproved.
 - [ ] Confirm whether public visibility is intended before making source publicly accessible.
 - [ ] Capture/verify the final presentation deck if the official template is supplied.
 - [ ] Configure and verify an authorised public deployment if one is required.
