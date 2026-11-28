@@ -6,6 +6,8 @@ Crash-test a fictional public-service journey before a citizen faces a dead end.
 
 **GitHub:** [manthansingh26/CIVICFAULT](https://github.com/manthansingh26/CIVICFAULT)
 
+**Deployment note (2026-11-29):** The Render URL is reachable, but the service is still serving the prior build. Commit `f280c0b90d9d51827c5304955ae618e5667d243a` is pushed to `main`; its production-origin and workflow-editor fixes remain pending activation in Render. Recheck `/api/status`, same-origin API requests, and the editor after deployment.
+
 ## Try the guided demonstration
 
 1. Open the public demo and choose **Run guided demo**.
