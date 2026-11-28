@@ -1,24 +1,25 @@
 # CIVICFAULT Release Checkpoint
 
-## Preserved release work
-- Canonical working checkout: `/tmp/civicfault-github`, branch `main`, remote `origin` points to `https://github.com/manthansingh26/CIVICFAULT.git`.
-- Last known committed base: `c36c4b295921650fd9d88a5f601a02355a5b5b56`.
-- Persistent backup: `/home/one-piece/CIVIC FAULT/release-backup-20261129/`; original workspace untouched.
-- Release changes include server static-file allowlist, malformed input guards, API key header handling, UI history/export fixes, regression tests, benchmark output and production host binding for deployment.
+## Final release
+- Canonical checkout: `/tmp/civicfault-github`, branch `main`, existing origin `https://github.com/manthansingh26/CIVICFAULT.git`.
+- Release commit pushed: `a2dc9ddb68159fd8c9b3ef5a302405a53246f0c1`.
+- Immediately after push, `git ls-remote origin refs/heads/main` returned the same SHA. A later repeat was blocked by transient DNS resolution failure; retain the observed matching result above.
+- Persistent backup: `/home/one-piece/CIVIC FAULT/release-backup-20261129/`. Original workspace not overwritten.
 
-## Verification evidence
+## Verification
 - `npm test`: 2 test files passed.
-- `npm run benchmark`: 32 profiles, baseline 4, candidate 7, newly reachable 3, newly blocked 0, invariant violations 0.
-- Browser verified S-029 blocked then reachable after visible recovery toggle; mandatory identity/enrollment stayed enforced.
-- Submission archive at `/home/one-piece/Downloads/CIVICFAULT_Submission_Assets.zip`; prior integrity check passed with 19 entries.
+- `npm run benchmark`: 32 profiles; baseline 4, candidate 7, newly reachable 3, newly blocked 0, invariant violations 0.
+- `node --check` passed for JS/MJS files; `git diff --cached --check` passed before commit.
+- Browser-verified S-029 blocked with recovery off and reachable with the visible candidate switch on; mandatory identity and enrollment remained required.
+- Staged-source and Git-history secret scans found no credential patterns; `.env.example` has an empty key placeholder and `.gitignore` excludes real `.env` files.
 
-## Security/release status
-- `.gitignore` excludes `.env` and `.env.*`, while allowing `.env.example`; the example contains blank credentials.
-- Historical blob scan found no credential-like patterns apart from the benign example config path.
-- Repository remains private; do not change visibility until user approves.
-- Render free-tier config prepared. Public deployment and its URL are not yet verified; hosting account authorization/connection may be needed.
-- Gemini live path remains unverified; no key configured.
+## Deployment and publication
+- `render.yaml` prepares a free Render Node service; deterministic mode needs no key, production host binding is enabled, and `/api/status` is the health check.
+- No Render deployment/account authorization is available in this session; no live public URL is claimed. Manual action: sign into Render, connect `manthansingh26/CIVICFAULT`, select the `main` branch and deploy the Blueprint from `render.yaml`. Add a Gemini secret only if live AI is intentionally configured.
+- Repository remains private. Owner approval is needed before changing visibility to public.
+- Gemini live execution remains unverified; no API key is configured.
 
-## Next
-- Review staged paths, exclude existing presentation artifacts, run final tests and secret audit, commit and push, verify remote SHA.
-- Report exact user actions for repository visibility and Render account linkage.
+## Submission
+- `SUBMISSION_READY.md` includes verified brief, stack, benchmark, exact 3-minute demo actions, limitations, AI status and assets archive location.
+- Archive: `/home/one-piece/Downloads/CIVICFAULT_Submission_Assets.zip`.
+- Existing generated PPTX/PDF files and screenshots are untracked in `/tmp/civicfault-github`; they were excluded from the release commit.
