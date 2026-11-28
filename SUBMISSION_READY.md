@@ -1,65 +1,53 @@
-# BUILD 2036 · Submission readiness
+# CIVICFAULT — BUILD 2036 submission status
 
-**Challenge:** Digital Infrastructure  
-**Project:** CIVICFAULT · Service resilience lab  
-**GitHub:** [Private repository](https://github.com/manthansingh26/CIVICFAULT); public visibility remains unapproved.  
-**Deployment:** None. The application is a local prototype; no public URL is claimed.
+**Project:** CIVICFAULT
+**Challenge:** Digital Infrastructure
+**GitHub:** https://github.com/manthansingh26/CIVICFAULT (currently private; prepare it for public access, then obtain owner approval before changing visibility).
+**Deployment:** Not deployed. `render.yaml` prepares a free Render Node web service. Connect the existing GitHub repository in Render and deploy the `main` branch; do not add a Gemini key for deterministic demo mode. No deployment URL is claimed.
 
 ## Prototype brief
 
-CIVICFAULT models whether a fictional public-service journey remains reachable when applicant conditions fail together. Reviewers can edit a dependency graph, enumerate synthetic profiles, inspect exact blocked paths and minimal failure sets, compare a hypothetical recovery route, and export reproducible evidence. Optional Gemini tool calling runs bounded application tools and records their actual outputs. AI proposals remain unapproved until a person reviews them. The demo uses synthetic data only and contacts no public-service system.
+CIVICFAULT is a deterministic test lab for fictional public-service workflows. It models explicit AND/OR prerequisites, enumerates 32 synthetic applicant profiles, identifies blocked steps and minimal fault sets, and compares an analyst-reviewed hypothetical recovery route against the same cases. The editor validates workflow definitions; results and run history can be exported as JSON or CSV. The benchmark reports 4/32 baseline completions and 7/32 with the candidate route: 3 newly reachable, none newly blocked, and no reported invariant violations. All data and policy are synthetic. It does not connect to public services or measure real applicants.
 
 ## Technology stack
 
-Browser JavaScript, SVG and CSS; Node.js 20+ server; deterministic fixed-point solver; exhaustive synthetic profile enumeration; Node built-in test runner. Optional Gemini Interactions API function calling stays server-side and uses local tools for workflow validation, simulation, fault analysis, invariant checks, regression and evidence. No database or paid dependency is required for deterministic demonstration.
+Browser JavaScript ES modules, HTML, CSS and SVG; Node.js native HTTP server; deterministic fixed-point AND/OR reachability solver; exhaustive enumeration of five boolean conditions (32 profiles); Node built-in test runner. Optional Gemini server integration supports structured requirement extraction and bounded local tool calling. API credentials are read server-side only. Live Gemini execution is unverified because no credential is configured. The deterministic demonstration requires no API key or external service.
 
-## Three-minute narration
+## Verified behavior and benchmark
 
-**0:00–0:20** — “This is a fictional student grant model. Every applicant and rule is synthetic.” Open the landing page and launch the lab.
+Latest observed benchmark: 32 profiles, 4 baseline completions, 7 candidate completions, 3 newly reachable, 0 newly blocked, 0 invariant violations. Browser verified S-029 is blocked with the candidate route disabled and reachable with the candidate route enabled. The profile has reviewer and physical ID available; identity and enrollment remain required. These counts describe the encoded synthetic model only.
 
-**0:20–0:45** — Run the guided demo's standard applicant; point to the reachable graph and explain the explicit AND/OR rule model.
+## Three-minute demo
 
-**0:45–1:15** — Inject mobile and fallback failures. Show the blocked path and exact minimal failure set computed by the deterministic engine.
+**0:00–0:20** Open the landing page, choose “Run the fictional grant demo,” and state that the rules and profiles are synthetic.
 
-**1:15–1:45** — Inspect the assisted-review plus physical-ID candidate. Approve it for the simulation and show that the candidate only works when both factors exist.
+**0:20–0:45** In Command centre, point to the 32 profiles and 4/32 baseline completions. Open Workflow model and show the AND/OR dependencies and required identity/enrollment invariants; close without editing.
 
-**1:45–2:05** — Remove enrollment proof. Show that the mandatory invariant blocks completion even with the recovery route.
+**0:45–1:15** Open Synthetic citizens, select S-029, and run simulation. Show “Service unreachable,” active faults (registered mobile and network), and the exact minimal fault set.
 
-**2:05–2:35** — Open the fingerprint heatmap, compare baseline and candidate across the same 32 synthetic cases, and select a case to reproduce it.
+**1:15–1:45** In Recovery sandbox, turn on “Assisted identity review” using the visible switch. The same S-029 profile reruns and becomes reachable because reviewer and physical ID are available. Point out identity and enrollment remain mandatory.
 
-**2:35–3:00** — Export evidence and explain that the benchmark measures this encoded model only. If a server key is configured, run the recorded Gemini tool investigation; otherwise show the explicitly labeled deterministic tool sequence.
+**1:45–2:20** Run regression comparison. Show 4/32 baseline, 7/32 candidate, +3 newly reachable, 0 newly blocked, and mandatory checks retained.
 
-## Verified benchmark
+**2:20–2:40** Show the resilience fingerprint as a descriptive summary of these synthetic profiles, not a real-world rating.
 
-Regenerate with `npm run benchmark`. The benchmark enumerates all 32 profiles and reports computed baseline and candidate completion counts, newly reachable profiles, blocked cases, invariant violations, largest conditional completion gaps, combined-fault cases, minimal blocking examples, and elapsed local execution time. Record the command output with the submission so numbers always match the submitted model.
+**2:40–3:00** Export evidence JSON or runs CSV and close with limitations: fictional workflow, synthetic cases, no public-service integration, and no live Gemini request claimed.
 
-## Implementation status
+## AI status and limits
 
-- Deterministic AND/OR solver, validated graphical editor, JSON import/export, node property editor, drag/pan/zoom, and local workflow persistence.
-- Synthetic profile selector and 32-case failure heatmap with one-click reproduction.
-- Computed procedural resilience fingerprint; measurements are reported separately, with no invented score.
-- Guided demonstration includes normal completion, fault injection, diagnosis, human approval, recovery, mandatory-proof check, regression and evidence export.
-- Optional Gemini structured extraction and function-calling investigation; live path requires a valid server-side key and has not been live-verified.
-- CI workflow, local deployment notes, deterministic tests and benchmark command.
+The deterministic workflow, recovery, comparison, local history, and exports work without credentials. Optional Gemini extraction and investigation require a server-side `GEMINI_API_KEY`; no key is configured, so live model calls are unverified. Proposals require analyst review and approval before the separate candidate route is applied. Rules have not been validated by a service owner. No authentication, shared database, or collaboration is implemented.
 
-## Known limitations
+## Assets
 
-- Synthetic student-grant policy is illustrative and not institutionally validated.
-- Gemini live calls depend on a configured key, quota and model availability; no live request is claimed unless the tool timeline records it.
-- The visual editor is a local prototype; it has no collaborative editing, persistent database, authentication, PDF extraction, or production hosting adapter.
-- No official BUILD 2036 slide template or final presentation deck was found in this workspace during this implementation pass. Editable slide content and diagrams are provided under `submission/` and `submission-assets/`.
-- Public GitHub visibility and public deployment require the final audience/hosting decision. The private repository is pushed from a clean writable source copy because the workspace `.git` directory is empty and read-only.
+Submission archive: `/home/one-piece/Downloads/CIVICFAULT_Submission_Assets.zip` (19 entries before final release; contains screenshots, benchmark, diagrams and project references).
 
-## Checklist
+## Final checklist
 
-- [x] Deterministic demo is runnable without credentials.
-- [x] Synthetic-only data boundary and model limitations are visible.
-- [x] `npm test` and `npm run benchmark` are reproducible.
-- [x] Architecture, flow, design and deployment notes are included.
-- [x] Re-verify the 448px browser layout, landing page, heatmap selection, and full guided walkthrough.
-- [ ] Capture durable screenshots for the remaining desktop/tablet viewports; the browser screenshot API returned previews but did not provide a local export, and an evidence download wait stalled during QA.
-- [ ] Configure and live-verify Gemini tool calls with an authorised key.
-- [x] Create a private clean Git repository and push the reviewed source; public visibility remains unapproved.
-- [ ] Confirm whether public visibility is intended before making source publicly accessible.
-- [ ] Capture/verify the final presentation deck if the official template is supplied.
-- [ ] Configure and verify an authorised public deployment if one is required.
+- [x] Deterministic benchmark and S-029 recovery verified locally.
+- [x] Automated tests passed (2 test files); benchmark rerun.
+- [x] Optional AI is disclosed as unverified without credentials.
+- [x] Free-tier Render configuration prepared; deployment not yet verified.
+- [ ] Push final release commit and verify remote SHA.
+- [ ] Obtain owner approval, then make the repository public.
+- [ ] Connect the repository to Render, deploy, and verify the public URL.
+- [ ] Record and upload the demo; no video URL is currently available.

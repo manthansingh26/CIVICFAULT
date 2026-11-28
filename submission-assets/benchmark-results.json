@@ -1,7 +1,7 @@
 {
   "workflow": "student-grant-v1",
   "method": "exhaustive deterministic enumeration of five boolean conditions",
-  "duration_ms": 21.088,
+  "duration_ms": 19.969,
   "total": 32,
   "baseReachable": 4,
   "candidateReachable": 7,

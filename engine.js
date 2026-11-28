@@ -45,7 +45,7 @@ export function validateWorkflow(model) {
   const startCount = model.nodes.filter(n => n.kind === "start").length;
   const completeCount = model.nodes.filter(n => n.kind === "complete").length;
   if (startCount !== 1 || completeCount < 1) errors.push("Workflow needs one start and at least one completion node.");
-  for (const id of model.invariants || []) if (!ids.has(id)) errors.push(`Mandatory invariant “${id}” must remain in the workflow.`);
+  for (const id of Array.isArray(model.invariants) ? model.invariants : []) if (!ids.has(id)) errors.push(`Mandatory invariant “${id}” must remain in the workflow.`);
   if (!errors.length) errors.push(...validateInvariantPreservation(model, model));
   return [...new Set(errors)];
 }
