@@ -1,49 +1,57 @@
 # CIVICFAULT
 
-Crash-test a fictional public-service journey before a citizen faces a dead end. CIVICFAULT models explicit AND/OR prerequisites, injects combinations of synthetic access failures, reports blocked steps and a minimal failure set, and compares a proposed recovery path against the same reproducible cases.
+Crash-test a fictional public-service journey before a citizen faces a dead end. CIVICFAULT models explicit AND/OR prerequisites, injects combinations of synthetic access failures, reports blocked steps and minimal fault sets, and compares a proposed recovery route against the same reproducible cases.
+
+**Public demo:** [https://civicfault.onrender.com/](https://civicfault.onrender.com/)
+
+**GitHub:** [manthansingh26/CIVICFAULT](https://github.com/manthansingh26/CIVICFAULT)
+
+## Try the guided demonstration
+
+1. Open the public demo and choose **Run guided demo**.
+2. Continue through the nine steps: baseline, injected fault, investigation, candidate proposal, human approval, recovery, invariant check, regression comparison, and evidence.
+3. In **Synthetic citizens**, select **S-029 · 3/5 conditions available**. With the candidate route off, completion is blocked. Turn on **Assisted identity review** to see the approved hypothetical route recover the same profile; reviewer and physical ID must be available.
+4. Turn off **Enrollment proof** to confirm that the mandatory invariant still blocks completion. Restore it to reproduce the successful candidate result.
+
+The model uses fictional rules and synthetic profiles. It does not contact public services or represent real applicants.
+
+## Verified benchmark
+
+`npm run benchmark` exhaustively evaluates the same 32 combinations of five conditions. The verified result is **4/32 baseline completions**, **7/32 candidate completions**, **3 newly reachable**, **0 newly blocked**, and **0 invariant violations**. These figures describe only the bundled synthetic model.
 
 ## Run locally
 
-Requires Node.js 20 or newer. The deterministic demo has no package dependencies or API key.
+Requires Node.js 20 or newer. Deterministic mode has no package dependencies and needs no API key.
 
 ```sh
 npm test
+npm run benchmark
 npm start
 ```
 
-Open <http://localhost:4173>. Start with **Run guided demo** or choose **Test this scenario** to reproduce the mobile-verification failure. The workspace includes a visual SVG workflow editor: add and move nodes, edit properties, and connect prerequisites using AND/OR rules. The assisted-review candidate succeeds only if both the authorised reviewer and physical ID conditions are available. Remove enrollment proof to see the invariant block completion. Use **Run comparison** to evaluate all 32 combinations, and the failure heatmap to load a case into the simulator. The Evidence Centre exports saved runs as CSV; **Export evidence** downloads a JSON snapshot.
+Open <http://localhost:4173>. The workspace includes the SVG workflow editor, scenario simulator, blocked dependency graph, minimal-failure analysis, resilience fingerprint, 32-case heatmap, recovery sandbox, regression comparison, browser-local run history, and JSON/CSV evidence export. The workflow editor and saved history are local to the browser and are not collaborative.
 
-## Optional AI extraction
+## Public deployment
 
-Copy `.env.example` to `.env`, set `GEMINI_API_KEY`, export those variables into the server process, and run `npm start`. `GEMINI_MODEL` can select a supported model. The server provides bounded structured requirement extraction and an optional Gemini tool-calling investigation that invokes allowlisted deterministic application tools. Requirement text is sent to Gemini only when a server key is configured. Drafts are validated, previewed, and held until a person approves; tool calls cannot mutate workflow rules. Use only fictional or authorised source text. Without a key, the investigation runs in explicitly labeled deterministic demo mode and makes no model call.
+The public demo is hosted at the Render URL above by a Node web service configured in `render.yaml` for the **Free** instance plan. It runs `npm install` and `npm start`, listens on Render's `PORT` at `0.0.0.0`, and reports health at `/api/status`. The deterministic demo works without credentials. Render Free services can sleep after inactivity and may take time to wake.
 
-## What the prototype supports
+The server accepts browser API requests only from exact origins listed in `CIVICFAULT_ALLOWED_ORIGINS`, plus validated HTTP loopback origins for local development. The Render Blueprint sets the production origin to `https://civicfault.onrender.com`.
 
-- Fixed-point reachability over explicit AND/OR prerequisite rules.
-- Synthetic profile selection, including all 32 combinations of five conditions.
-- Separate recovery-route fault injection and mandatory-invariant preservation.
-- Exact smallest failure-set search up to ten unavailable conditions.
-- Regression comparison, browser-local run history, and JSON/CSV evidence export.
-- Interactive SVG workflow editing with AND/OR connections, validation, local persistence, JSON import and download.
-- Optional server-side structured requirement extraction and bounded tool calling with analyst approval.
-- Computed resilience fingerprint and per-case 32-profile failure heatmap.
-- Landing page, guided walkthrough, architecture and submission materials, Graphify map, and CI checks.
-- Responsive browser interface with reduced-motion and keyboard focus support.
+## Optional Gemini mode
+
+Live AI is optional and is not verified unless a real credential is configured and a successful request is tested. To enable it, set `GEMINI_API_KEY` only in the server's private environment settings; never commit it or put it in browser code. `GEMINI_MODEL` optionally selects a supported model. With no key, requirement extraction is skipped and investigation runs the deterministic tool demonstration without making a model call. Live-AI requests are bounded by input size, provider timeouts/output limits, tool-call limits, and a process-wide request cap.
 
 ## Model limits and responsible use
 
-The bundled student-grant journey and profiles are fictional. No live public service is contacted, and no personal information is required. Results describe the rules entered into this prototype; they do not establish legal policy, service reliability, or real-world citizen impact. AI extraction is a proposal aid, not a source of authority. Verify every rule and ambiguity against an authorised source before using a model operationally.
-
-This is a local prototype, not a production service. It has no account system, shared database, authenticated team storage, PDF extraction, or public deployment configuration. The visual workflow editor is browser-local and is not collaborative.
+All bundled policy and profiles are fictional. Results do not establish legal policy, service reliability, or real-world citizen impact. AI output is a proposal, not authority; an analyst must review it. The prototype has no account system, shared database, authenticated team storage, or server-persisted run history. Live Gemini execution remains unverified unless configured and successfully tested.
 
 ## Project map
 
-- `engine.js` — model validation, reachability solver, subset analysis and profile regression.
-- `engine.test.js` — deterministic checks using Node's built-in test runner.
-- `ai-provider.js`, `agent-tools.js` — optional Gemini draft extraction and bounded function-calling investigation over deterministic tools.
-- `app.js`, `index.html`, `styles.css` — simulation workspace, visual workflow editor, recovery and evidence interactions.
-- `landing.html`, `landing.css`, `landing.js` — product landing page with computed benchmark figures.
-- `engine.js`, `benchmark.mjs` — solver, profile enumeration and measured regression/fingerprint.
-- `server.mjs` — local server and server-side AI endpoints.
-- `docs/`, `submission/`, `submission-assets/` — architecture, benchmark method, demo materials and diagrams.
-- `graphify-out/` — interactive code/document relationship graph and audit report.
+- `engine.js`, `benchmark.mjs` — deterministic solver, generated profiles, regression and fingerprint calculations.
+- `engine.test.js`, `release.test.js` — solver, release-boundary, origin and API tests.
+- `server.mjs` — public-file server, health route, origin gate and optional server-side AI endpoints.
+- `ai-provider.js`, `agent-tools.js` — optional Gemini draft extraction and bounded tool investigation.
+- `app.js`, `index.html`, `styles.css` — simulation, workflow editor, recovery and evidence interactions.
+- `landing.html`, `landing.css`, `landing.js` — landing page and computed benchmark figures.
+- `render.yaml` — free-tier Render web service configuration.
+- `docs/`, `submission/`, `submission-assets/` — architecture, benchmark method and submission material.

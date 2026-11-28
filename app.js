@@ -1,4 +1,4 @@
-import { workflow, normalProfile, blockedProfile, simulate, scenarios, regression, findMinimalFailure, replaceWorkflow, validateInvariantPreservation, resilienceFingerprint } from './engine.js';
+import { workflow, normalProfile, blockedProfile, simulate, scenarios, regression, findMinimalFailure, replaceWorkflow, validateWorkflow, validateInvariantPreservation, resilienceFingerprint } from './engine.js';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const profileKeys=['mobile','network','physicalId','reviewer','enrolment'];
 let lastResult=null,lastScenario=null,runNumber=0,approvedDraft=null,profileIndex=null,editorDraft=null,selectedEditorNode=null,editorScale=1,editorPan={x:0,y:0},dragState=null;
