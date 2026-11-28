@@ -1,0 +1,39 @@
+{
+  "workflow": "student-grant-v1",
+  "method": "exhaustive deterministic enumeration of five boolean conditions",
+  "duration_ms": 24.071,
+  "total": 32,
+  "baseReachable": 4,
+  "candidateReachable": 7,
+  "newlyReachable": 3,
+  "newlyBlocked": 0,
+  "invariantViolations": 0,
+  "fingerprint": {
+    "most_disruptive_individual": [
+      {
+        "condition": "mobile",
+        "unavailableProfiles": 16,
+        "completionWhenUnavailable": 0,
+        "completionWhenAvailable": 0.25,
+        "completionGap": 0.25
+      },
+      {
+        "condition": "network",
+        "unavailableProfiles": 16,
+        "completionWhenUnavailable": 0,
+        "completionWhenAvailable": 0.25,
+        "completionGap": 0.25
+      }
+    ],
+    "most_disruptive_pair": {
+      "conditions": [
+        "mobile",
+        "network"
+      ],
+      "profiles": 8,
+      "blocked": 8,
+      "blockedRate": 1
+    },
+    "remaining_inaccessible": 25
+  }
+}
