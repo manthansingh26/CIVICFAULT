@@ -6,7 +6,7 @@ Crash-test a fictional public-service journey before a citizen faces a dead end.
 
 **GitHub:** [manthansingh26/CIVICFAULT](https://github.com/manthansingh26/CIVICFAULT)
 
-**Deployment note (2026-11-29):** The Render URL is reachable, but the service is still serving the prior build. Commit `f280c0b90d9d51827c5304955ae618e5667d243a` is pushed to `main`; its production-origin and workflow-editor fixes remain pending activation in Render. Recheck `/api/status`, same-origin API requests, and the editor after deployment.
+**Deployment note (2026-11-29):** The production-origin and workflow-editor fixes are active on the Render URL. Live checks returned 200 for the exact production origin and 403 for external or absent origins; the served `app.js` matches the current repository file. Render's unauthenticated endpoints do not publish the full deployment commit SHA. Gemini is not configured; deterministic investigation is available without a key.
 
 ## Try the guided demonstration
 

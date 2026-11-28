@@ -2,54 +2,56 @@
 
 **Project:** CIVICFAULT
 **Challenge:** Digital Infrastructure
-**GitHub:** [manthansingh26/CIVICFAULT](https://github.com/manthansingh26/CIVICFAULT) — public. The application-fix commit `f280c0b90d9d51827c5304955ae618e5667d243a` is pushed to `main`; the repository and raw README are accessible without authentication.
-**Public URL:** [https://civicfault.onrender.com/](https://civicfault.onrender.com/) — responds, but Render is still serving the prior build (`e4a6f7aa74228f401eed0832c1e93af06e493bb5`). The production fixes in `f280c0b` have not yet reached the public service.
-**Deployment plan:** Render Blueprint is configured for a Free Node web service. Do not enable paid services or billing.
+**GitHub:** [manthansingh26/CIVICFAULT](https://github.com/manthansingh26/CIVICFAULT) — public and readable without authentication. Application fix commit: `f280c0b90d9d51827c5304955ae618e5667d243a`.
+**Live demo:** [https://civicfault.onrender.com/](https://civicfault.onrender.com/) — public production checks pass in deterministic mode.
+**Hosting configuration:** Render Blueprint specifies one Node web service on the Free plan; no paid resources are configured.
 
 ## Prototype brief
 
-CIVICFAULT is a deterministic test lab for fictional public-service workflows. It models explicit AND/OR prerequisites, enumerates 32 synthetic applicant profiles, identifies blocked steps and minimal fault sets, and compares an analyst-reviewed hypothetical recovery route against the same cases. The visual editor validates workflow definitions; results and local run history export as JSON or CSV. The benchmark reports 4/32 baseline completions and 7/32 with the candidate route: 3 newly reachable, none newly blocked, and no invariant violations. All rules and profiles are synthetic. It does not connect to public services or measure real applicants.
+CIVICFAULT is a deterministic test lab for fictional public-service workflows. It models explicit AND/OR prerequisites, enumerates 32 synthetic applicant profiles, identifies blocked steps and minimal fault sets, and compares an analyst-reviewed hypothetical recovery route against the same cases. The visual editor validates workflow definitions; results and browser-local history export as JSON or CSV. The benchmark reports 4/32 baseline completions and 7/32 with the candidate route: 3 newly reachable, none newly blocked, and no invariant violations. All rules and profiles are synthetic. The application does not connect to public services or measure real applicants.
 
 ## Technology stack
 
-Browser JavaScript ES modules, HTML, CSS and SVG; Node.js native HTTP server; fixed-point AND/OR reachability solver; exhaustive evaluation of five boolean conditions (32 profiles); Node built-in test runner. Optional Gemini integration runs server-side for structured requirement extraction and bounded tool calling. Credentials stay in server environment variables. Live Gemini execution is unverified because no key is configured. The deterministic demonstration needs no API key or external service.
+Browser JavaScript ES modules, HTML, CSS and SVG; Node.js native HTTP server; deterministic fixed-point AND/OR reachability solver; exhaustive evaluation of five boolean conditions (32 profiles); Node built-in test runner. Optional Gemini integration runs server-side for structured requirement extraction and bounded tool calling. Credentials are read only from server environment variables. Live Gemini execution is unverified because no key is configured. The deterministic demonstration needs no API key or external service.
 
-## Verified benchmark and current production results
+## Verified benchmark
 
-`npm test`: both test files pass. `npm run benchmark`: 32 profiles, 4 baseline completions, 7 candidate completions, 3 newly reachable, 0 newly blocked, 0 invariant violations. JavaScript syntax checks pass.
+`npm test`: 2 test files passed, 0 failed. `npm run benchmark`: 32 profiles, 4 baseline completions, 7 candidate completions, 3 newly reachable, 0 newly blocked, 0 invariant violations. The most disruptive pair is mobile + network unavailable (8/8 blocked); 25 profiles remain inaccessible with the candidate route. JavaScript syntax checks pass.
 
-Public browser QA exercised the landing page, app navigation, all nine guided-demo stages, combined fault scenario, dependency graph and minimal-failure analysis, S-029 recovery, enrollment guard, regression comparison, fingerprint and heatmap, JSON/CSV exports, local history, and 390px mobile views. S-029 was blocked before recovery and reachable after clicking the visible route switch; reviewer, physical ID and enrollment were present. Removing enrollment blocked completion. The 390px document had no horizontal overflow.
+## Live production QA
 
-**Two production defects remain until Render activates the pushed fix:** same-origin `/api/investigate` returns 403, and workflow-editor JSON rendering reports `validateWorkflow is not defined`. These caused the browser's single 403 console/network error. The production fix and regression tests are pushed in `f280c0b90d9d51827c5304955ae618e5667d243a`; the public endpoint has not yet demonstrated the fix. Live AI is not configured or claimed.
+The public browser run passed **43/43 checks** at 1920×1080 and 390px mobile width. It exercised root and landing pages, navigation, all nine guided-demo stages, visual workflow editor JSON rendering, scenario selection, combined fault injection, blocked dependency graph, minimal failure analysis, recovery sandbox, regression comparison, resilience fingerprint, heatmap, JSON and CSV exports, browser-local history, and the method/limitations control. No console errors, failed requests, or HTTP error responses were observed.
+
+Live API probes: `/api/status` returns HTTP 200 and `deterministic-demo`; `/api/investigate` and `/api/extract` accept the exact production origin. External and absent origins return HTTP 403 for both routes. Extraction explicitly reports that live AI is unconfigured; no model request is claimed. The served `/app.js` is byte-for-byte identical to the current repository file (SHA-256 `8c95e594c9bc9300bce614086741dac7c0dbcafa32f9471c5741d88ccde8fc30`).
+
+S-029 was blocked with the recovery route off, then reachable after clicking the visible route switch. Reviewer, physical ID, identity, and enrollment conditions were retained. Removing enrollment blocked the same profile again. The live comparison showed 4/32 baseline, 7/32 candidate, +3 newly reachable, 0 newly blocked, and mandatory checks retained. At 390px the document has no horizontal overflow; the workflow diagram itself scrolls horizontally within its panel.
 
 ## Three-minute demonstration script
 
-**0:00–0:20** Open the landing page at `https://civicfault.onrender.com/landing.html`. Choose **Run the fictional grant demo** and explain that the model and profiles are synthetic.
+**0:00–0:20** Open `https://civicfault.onrender.com/landing.html`, choose **Run the fictional grant demo**, and state that the rules and profiles are synthetic.
 
-**0:20–0:45** In the workspace, point to 32 profiles and 4/32 baseline completions. Open **Workflow model** to show AND/OR prerequisites and mandatory identity/enrollment rules. The public editor currently has a JSON-rendering bug until its pending deployment is active; use the diagram as displayed and do not claim JSON rendering passed.
+**0:20–0:45** In the workspace, point to 32 profiles and 4/32 baseline completions. Open **Workflow model**, add a step, and select **Render JSON changes** to show the rendered visual graph. Point out the AND/OR dependencies and mandatory identity/enrollment rules.
 
-**0:45–1:15** Choose **Synthetic citizens**, select **S-029 · 3/5 conditions available**, leave **Assisted identity review** off, and run the simulation. Show the blocked status and minimal fault set.
+**0:45–1:15** Open **Synthetic citizens**, select **S-029 · 3/5 conditions available**, leave **Assisted identity review** off, and run the simulation. Show that completion is blocked and inspect the minimal fault set.
 
-**1:15–1:45** Click the visible **Assisted identity review** switch. The same S-029 profile becomes reachable because reviewer and physical ID are available. Show that enrollment remains mandatory.
+**1:15–1:45** Click the visible **Assisted identity review** switch. The same S-029 becomes reachable because reviewer and physical ID are available. Remove **Enrollment proof** to show that the mandatory condition blocks completion, then restore it.
 
 **1:45–2:20** Run **Regression comparison**. Show 4/32 baseline, 7/32 candidate, +3 newly reachable, 0 newly blocked, and mandatory checks retained.
 
 **2:20–2:40** Show the resilience fingerprint as a descriptive summary of synthetic cases, not a real-world rating.
 
-**2:40–3:00** Export JSON evidence or CSV history. State that the deployed AI endpoint is not release-verified yet; Gemini has no configured key. Results describe only this fictional model.
+**2:40–3:00** Export JSON evidence or CSV history. State that the deterministic demo is verified; Gemini live execution is not configured or claimed.
 
-## Render deployment action needed
+## Deployment and verification limits
 
-The Render dashboard currently requires account sign-in, and the live API still identifies the previous server behavior. Sign into the Render account, open the existing `civicfault` service, choose **Manual Deploy → Deploy latest commit**, verify the selected `main` commit contains application fix `f280c0b90d9d51827c5304955ae618e5667d243a`, and keep the instance on **Free**. Do not activate billing or select a paid plan. After Render reports **Live**, verify `/api/status`, a production-origin API request returning 200, an external-origin request returning 403, and repeat the editor and browser checks before treating the release as complete.
+The production fixes are active and verified by public behavior. The app returns 200 for the configured production origin while rejecting external and absent origins, and the workflow editor renders JSON into the visual graph. No Render signup or account login was used. Render's unauthenticated endpoints do not publish the deployed Git SHA; the public GitHub deployments API currently has no deployment records, so the exact internal Render build SHA cannot be independently attested from public metadata. The application bundle matches the current repository file. The checked-in `render.yaml` selects `plan: free`; the account-specific plan display is not public. No paid service or billing activation was used.
 
 ## AI status and limitations
 
-The deterministic solver, recovery route, comparison, local history and exports need no credentials. `GEMINI_API_KEY` is empty in `.env.example` and no live key is configured. The optional Gemini path remains unverified. Proposals require human review; rules have not been validated by a service owner. There is no account system, shared database, collaborative editing or server-persisted history. At 390px the workflow graph is horizontally scrollable within its panel; the whole page itself does not overflow horizontally.
+Deterministic simulation, recovery, comparison, browser-local history and exports need no credentials. `.env.example` leaves `GEMINI_API_KEY` empty. Live Gemini requests remain unverified. Candidate routes are hypothetical and require human review; rules have not been validated by a service owner. There is no account system, shared database, collaborative editing or server-persisted history. The mobile workflow graph requires horizontal swiping inside its panel.
 
 ## Submission assets
 
 Persistent directory: `/home/one-piece/CIVIC FAULT/submission-assets/`
-Archive: `/home/one-piece/Downloads/CIVICFAULT_Submission_Assets.zip`
-
-The archive contains the existing 19 submission entries plus 15 final-live additions (10 browser screenshots, current README and status documents, benchmark JSON, and `render.yaml`). Integrity verification passed with 34 unique entries and a successful CRC test.
-Latest live screenshots include `S029-before-blocked-live-1920x1080.png`, `S029-after-recovery-live-1920x1080.png`, `LIVE-regression-comparison-desktop-1920x1080.png`, `LIVE-landing-mobile-390x844.png`, `LIVE-S029-recovery-mobile-390x844.png`, and `LIVE-regression-mobile-390x844.png`. These are genuine captures of the currently deployed public UI; the screenshots do not prove the pending API/editor fixes.
+Archive: `/home/one-piece/Downloads/CIVICFAULT_Submission_Assets.zip` — 34 entries, CRC verified.
+Post-deployment captures: `S029-before-blocked-live-1920x1080.png`, `S029-after-recovery-live-1920x1080.png`, `LIVE-regression-comparison-desktop-1920x1080.png`, `LIVE-landing-mobile-390x844.png`, `LIVE-S029-recovery-mobile-390x844.png`, and `LIVE-regression-mobile-390x844.png`.

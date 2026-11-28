@@ -5,39 +5,37 @@ Updated: 2026-11-29 (Asia/Kolkata)
 ## GitHub release
 
 - Existing repository: https://github.com/manthansingh26/CIVICFAULT (public).
-- Push target: existing `main`; no force push, repository recreation or history rewrite.
-- Application-fix commit `f280c0b90d9d51827c5304955ae618e5667d243a` was pushed to `main`; subsequent release-status documentation was also pushed. The repository and raw README were verified unauthenticated (HTTP 200).
-- Release commit `f280c0b` changes only `server.mjs`, `release.test.js`, `render.yaml`, `app.js`, and `README.md`.
-- Production fix: allow exact configured `https://civicfault.onrender.com` and HTTP loopback development origins; reject absent, malformed and external origins. When Gemini is configured, both AI endpoints share a process-wide 10 requests/minute cap, in addition to existing body/time/output/tool limits. The workflow editor now imports `validateWorkflow`.
+- Application fixes are in `f280c0b90d9d51827c5304955ae618e5667d243a`; release documentation was subsequently pushed to the same `main` branch. The remote main SHA was verified as `9621f8c4ad5b205eb4c648aa4cfcc93564fec0ae` before this final documentation refresh; repository and raw README return unauthenticated HTTP 200.
+- No force-push, history rewrite, repository recreation, or source overwrite was performed.
+- The server accepts only the exact configured production origin plus validated HTTP loopback development origins. External, malformed, and absent origins are rejected. Optional live AI endpoints have a process-wide 10-request/minute cap when Gemini is configured, plus existing payload, timeout, output, and tool-call limits. The visual editor imports `validateWorkflow` correctly.
 
 ## Automated checks and benchmark
 
 - `npm test`: 2 test files passed, 0 failed.
 - `npm run benchmark`: 32 profiles; baseline 4, candidate 7, newly reachable 3, newly blocked 0, invariant violations 0. Fingerprint: 2 independently recovered with mobile unavailable; 25 remain inaccessible.
-- `node --check` passed for every root `*.js` and `*.mjs`; `git diff --check` passed before commit.
-- Security scan checked 38 tracked files and 60 reachable historical blobs for high-confidence Gemini/API key, GitHub token, AWS access-key and private-key patterns; no matches. `.gitignore` excludes `.env` and `.env.*` while retaining `.env.example`; the example has an empty Gemini key field. No secret values were printed.
+- `node --check` passed for every root `*.js` and `*.mjs`; `git diff --check` passed before the source commit.
+- Security scan checked 38 tracked files and 60 reachable historical blobs for high-confidence Gemini/API key, GitHub token, AWS access-key, and private-key patterns; no matches. `.gitignore` excludes `.env` and `.env.*` while retaining `.env.example`; the example has an empty Gemini key field. No secret values were printed.
 
-## Public browser audit
+## Public production verification
 
-- Root app, landing page, `/api/status`, navigation, all nine guided-demo steps, scenario selection, combined faults, blocked graph, minimal failure analysis, S-029, mandatory enrollment, regression, fingerprint/heatmap, JSON/CSV downloads, history and methodology control were exercised.
-- S-029 on the live UI: candidate route off → blocked; reviewer and physical ID available; clicking the visible recovery switch → reachable; removing enrollment → blocked again.
-- Benchmark displayed 4/32 baseline, 7/32 candidate, +3 newly reachable, 0 newly blocked, mandatory checks retained.
-- At 390px, landing and workspace had no document-level horizontal overflow. The graph panel itself has a horizontal scroll area; offscreen diagram nodes require horizontal swiping.
-- Browser run: 38 of 43 assertions passed. The five failing assertions correspond to two root defects still present in the active Render deployment: production-origin `/api/investigate` returns 403, and the editor reports `validateWorkflow is not defined`. The API 403 also generated one console error and one failed HTTP-response assertion. Both code fixes are in the pushed commit, but have not been verified on the public deployment.
-- Genuine current-production screenshots are saved in `submission-assets/`; see `SUBMISSION_READY.md`. They document the prior deployed build and do not prove the pending fixes.
+- Root app, landing page, `/api/status`, navigation, all guided-demo stages, visual editor JSON rendering, scenario selection, combined faults, blocked graph, minimal failure analysis, S-029, enrollment guard, regression, fingerprint/heatmap, JSON/CSV downloads, history, and methodology control were exercised in a real browser.
+- Browser result after deployment: **43/43 assertions passed**, with 0 console errors, 0 failed requests, and 0 HTTP error responses.
+- S-029: route off → blocked; reviewer and physical ID available; clicking the visible recovery switch → reachable; removing enrollment → blocked again.
+- Regression: 4/32 baseline, 7/32 candidate, +3 newly reachable, 0 newly blocked, mandatory checks retained.
+- Responsive viewports: desktop 1920×1080; mobile 390px wide. Neither page has horizontal overflow. The workflow diagram has an internal horizontal scroll area on mobile.
+- Live API probes: `/api/status` HTTP 200 (`deterministic-demo`); exact production origin receives HTTP 200 on `/api/investigate` and `/api/extract`; external and absent origins receive HTTP 403 on both. `/api/extract` states live Gemini is unconfigured. No model execution is claimed.
+- The public `/app.js` matches the current repository file byte-for-byte, SHA-256 `8c95e594c9bc9300bce614086741dac7c0dbcafa32f9471c5741d88ccde8fc30`.
 
-## Render
+## Render status without account signup
 
-- `/tmp/civicfault-github/render.yaml`: Node web service, `plan: free`, `npm install`, `npm start`, `NODE_ENV=production`, `PORT=10000`, `healthCheckPath: /api/status`, exact origin setting `CIVICFAULT_ALLOWED_ORIGINS=https://civicfault.onrender.com`.
-- Server production binding uses `0.0.0.0`; status health route returns 200 and reports deterministic-demo mode.
-- The service is public at https://civicfault.onrender.com, but production probes after the push still return the previous 403 response. Do not mark deployment of `f280c0b` complete yet.
-- The Render dashboard showed its sign-in page. Account authentication is the blocker to inspecting or triggering a manual deploy. Required action: sign in to Render, open the existing `civicfault` service, select **Manual Deploy → Deploy latest commit**, verify the selected `main` commit contains `f280c0b90d9d51827c5304955ae618e5667d243a`, and keep the plan Free with no billing activation. Then rerun public origin, editor, S-029 and browser checks.
-- Gemini live requests remain unverified; no credential is configured.
+- `render.yaml`: Node web service, `plan: free`, `npm install`, `npm start`, `NODE_ENV=production`, `PORT=10000`, health check `/api/status`, and `CIVICFAULT_ALLOWED_ORIGINS=https://civicfault.onrender.com`.
+- The server binds to `0.0.0.0` in production. Live health returns 200 and reports deterministic-demo mode. The origin and editor fixes are active on the public service.
+- No Render signup or login was used. The public GitHub deployments API returned zero deployment records, and Render's unauthenticated responses do not expose the exact deployed Git SHA. Runtime behavior and the served application bundle are verified; exact Render build SHA and account-specific instance plan are not independently visible without account access. The repository Blueprint specifies Free, and no paid service or billing activation was used.
+- Gemini live execution remains unverified; no credential is configured.
 
 ## Persistent evidence
 
-- Workspace docs: `SUBMISSION_READY.md`, this file.
-- Screenshot/diagram/benchmark directory: `/home/one-piece/CIVIC FAULT/submission-assets/`.
-- Submission archive: `/home/one-piece/Downloads/CIVICFAULT_Submission_Assets.zip`.
-- Archive verification: 34 unique entries; ZIP CRC test passed; all 15 latest-live additions are present.
+- Workspace documents: `SUBMISSION_READY.md` and this file.
+- Screenshots, diagrams, current benchmark: `/home/one-piece/CIVIC FAULT/submission-assets/`.
+- Submission archive: `/home/one-piece/Downloads/CIVICFAULT_Submission_Assets.zip` (refreshing with the post-deployment screenshots and these documents).
 - No presentation or PDF was generated for this QA.
