@@ -2,7 +2,7 @@
 
 **Project:** CIVICFAULT
 **Challenge:** Digital Infrastructure
-**GitHub:** [manthansingh26/CIVICFAULT](https://github.com/manthansingh26/CIVICFAULT) — public; latest verified `main` SHA: `f280c0b90d9d51827c5304955ae618e5667d243a`.
+**GitHub:** [manthansingh26/CIVICFAULT](https://github.com/manthansingh26/CIVICFAULT) — public. The application-fix commit `f280c0b90d9d51827c5304955ae618e5667d243a` is pushed to `main`; the repository and raw README are accessible without authentication.
 **Public URL:** [https://civicfault.onrender.com/](https://civicfault.onrender.com/) — responds, but Render is still serving the prior build (`e4a6f7aa74228f401eed0832c1e93af06e493bb5`). The production fixes in `f280c0b` have not yet reached the public service.
 **Deployment plan:** Render Blueprint is configured for a Free Node web service. Do not enable paid services or billing.
 
@@ -40,7 +40,7 @@ Public browser QA exercised the landing page, app navigation, all nine guided-de
 
 ## Render deployment action needed
 
-The Render dashboard currently requires account sign-in, and the live API still identifies the previous server behavior. Sign into the Render account, open the existing `civicfault` service, choose **Manual Deploy → Deploy latest commit**, confirm branch `main` and SHA `f280c0b90d9d51827c5304955ae618e5667d243a`, and keep the instance on **Free**. Do not activate billing or select a paid plan. After Render reports **Live**, verify `/api/status`, a production-origin API request returning 200, an external-origin request returning 403, and repeat the editor and browser checks before treating the release as complete.
+The Render dashboard currently requires account sign-in, and the live API still identifies the previous server behavior. Sign into the Render account, open the existing `civicfault` service, choose **Manual Deploy → Deploy latest commit**, verify the selected `main` commit contains application fix `f280c0b90d9d51827c5304955ae618e5667d243a`, and keep the instance on **Free**. Do not activate billing or select a paid plan. After Render reports **Live**, verify `/api/status`, a production-origin API request returning 200, an external-origin request returning 403, and repeat the editor and browser checks before treating the release as complete.
 
 ## AI status and limitations
 
@@ -50,4 +50,6 @@ The deterministic solver, recovery route, comparison, local history and exports 
 
 Persistent directory: `/home/one-piece/CIVIC FAULT/submission-assets/`
 Archive: `/home/one-piece/Downloads/CIVICFAULT_Submission_Assets.zip`
+
+The archive contains the existing 19 submission entries plus 15 final-live additions (10 browser screenshots, current README and status documents, benchmark JSON, and `render.yaml`). Integrity verification passed with 34 unique entries and a successful CRC test.
 Latest live screenshots include `S029-before-blocked-live-1920x1080.png`, `S029-after-recovery-live-1920x1080.png`, `LIVE-regression-comparison-desktop-1920x1080.png`, `LIVE-landing-mobile-390x844.png`, `LIVE-S029-recovery-mobile-390x844.png`, and `LIVE-regression-mobile-390x844.png`. These are genuine captures of the currently deployed public UI; the screenshots do not prove the pending API/editor fixes.

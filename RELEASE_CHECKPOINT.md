@@ -6,7 +6,7 @@ Updated: 2026-11-29 (Asia/Kolkata)
 
 - Existing repository: https://github.com/manthansingh26/CIVICFAULT (public).
 - Push target: existing `main`; no force push, repository recreation or history rewrite.
-- `main` verified at `f280c0b90d9d51827c5304955ae618e5667d243a` after push.
+- Application-fix commit `f280c0b90d9d51827c5304955ae618e5667d243a` was pushed to `main`; subsequent release-status documentation was also pushed. The repository and raw README were verified unauthenticated (HTTP 200).
 - Release commit `f280c0b` changes only `server.mjs`, `release.test.js`, `render.yaml`, `app.js`, and `README.md`.
 - Production fix: allow exact configured `https://civicfault.onrender.com` and HTTP loopback development origins; reject absent, malformed and external origins. When Gemini is configured, both AI endpoints share a process-wide 10 requests/minute cap, in addition to existing body/time/output/tool limits. The workflow editor now imports `validateWorkflow`.
 
@@ -31,7 +31,7 @@ Updated: 2026-11-29 (Asia/Kolkata)
 - `/tmp/civicfault-github/render.yaml`: Node web service, `plan: free`, `npm install`, `npm start`, `NODE_ENV=production`, `PORT=10000`, `healthCheckPath: /api/status`, exact origin setting `CIVICFAULT_ALLOWED_ORIGINS=https://civicfault.onrender.com`.
 - Server production binding uses `0.0.0.0`; status health route returns 200 and reports deterministic-demo mode.
 - The service is public at https://civicfault.onrender.com, but production probes after the push still return the previous 403 response. Do not mark deployment of `f280c0b` complete yet.
-- The Render dashboard showed its sign-in page. Account authentication is the blocker to inspecting or triggering a manual deploy. Required action: sign in to Render, open the existing `civicfault` service, select **Manual Deploy → Deploy latest commit**, verify `main` / `f280c0b90d9d51827c5304955ae618e5667d243a`, and keep the plan Free with no billing activation. Then rerun public origin, editor, S-029 and browser checks.
+- The Render dashboard showed its sign-in page. Account authentication is the blocker to inspecting or triggering a manual deploy. Required action: sign in to Render, open the existing `civicfault` service, select **Manual Deploy → Deploy latest commit**, verify the selected `main` commit contains `f280c0b90d9d51827c5304955ae618e5667d243a`, and keep the plan Free with no billing activation. Then rerun public origin, editor, S-029 and browser checks.
 - Gemini live requests remain unverified; no credential is configured.
 
 ## Persistent evidence
@@ -39,4 +39,5 @@ Updated: 2026-11-29 (Asia/Kolkata)
 - Workspace docs: `SUBMISSION_READY.md`, this file.
 - Screenshot/diagram/benchmark directory: `/home/one-piece/CIVIC FAULT/submission-assets/`.
 - Submission archive: `/home/one-piece/Downloads/CIVICFAULT_Submission_Assets.zip`.
+- Archive verification: 34 unique entries; ZIP CRC test passed; all 15 latest-live additions are present.
 - No presentation or PDF was generated for this QA.
